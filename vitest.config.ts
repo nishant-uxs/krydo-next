@@ -22,8 +22,17 @@ export default defineConfig({
     exclude: ["node_modules/**", "dist/**", "build/**", "client/**"],
     environment: "node",
     globals: false,
+    // 32-bit range proofs can exceed the 5s default once coverage is enabled.
+    testTimeout: 20_000,
     coverage: {
-      reporter: ["text", "html"],
+      reporter: ["text", "html", "lcov"],
+      // Floor sits just under the current suite so coverage cannot silently drop.
+      thresholds: {
+        statements: 34,
+        branches: 24,
+        functions: 33,
+        lines: 34,
+      },
       include: ["server/**/*.ts", "shared/**/*.ts"],
       exclude: [
         "server/**/*.test.ts",
