@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:contracts": "cargo test --manifest-path contracts/Cargo.toml --workspace --locked",
     "deploy:contracts": "tsx script/deploy.ts",
     "deploy:mainnet": "cross-env STELLAR_NETWORK=mainnet tsx script/deploy.ts",
     "deploy:audit": "tsx script/deploy-audit.ts",
