@@ -37,6 +37,14 @@ const PAGES: Page[] = [
     canonicalPath: "/about",
   },
   {
+    route: "/scf",
+    dir: "scf",
+    title: "Krydo on Stellar | SCF dossier and testnet contracts",
+    description:
+      "Krydo SCF dossier: Soroban credential contracts on Stellar testnet, public verifier, and the proposed path from testnet pilot to mainnet.",
+    canonicalPath: "/scf",
+  },
+  {
     route: "/download",
     dir: "download",
     title: "Download Krydo Android APK | ZK Credentials on Stellar",
