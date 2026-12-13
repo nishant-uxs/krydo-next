@@ -20,6 +20,7 @@ import CredentialsPage from "@/pages/credentials";
 import VerifyPage from "@/pages/verify";
 import DownloadAppPage from "@/pages/download-app";
 import AboutPage from "@/pages/about";
+import ScfPage from "@/pages/scf";
 import TransactionsPage from "@/pages/transactions";
 import ZkProofsPage from "@/pages/zk-proofs";
 import RequestCredentialPage from "@/pages/request-credential";
@@ -90,12 +91,15 @@ function Router() {
   const isPublicVerifyRoute = location === "/verify" || location.startsWith("/verify/");
   const isPublicDownloadRoute = location === "/download" || location === "/app";
   const isPublicAboutRoute = location === "/about";
+  const isPublicScfRoute = location === "/scf";
 
   return (
     <>
       <SeoHead {...seo} />
       {isPublicAboutRoute ? (
         <AboutPage />
+      ) : isPublicScfRoute ? (
+        <ScfPage />
       ) : isPublicDownloadRoute ? (
         <DownloadAppPage />
       ) : !isConnected && !isPublicVerifyRoute ? (
