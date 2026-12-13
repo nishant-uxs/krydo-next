@@ -15,9 +15,9 @@ Thanks for your interest in contributing. Krydo deals with cryptography and on-c
 ## Development setup
 
 ```bash
-git clone https://github.com/nishant-uxs/krydo.git
-cd krydo
-npm install
+git clone https://github.com/nishant-uxs/krydo-next.git
+cd krydo-next
+npm ci
 cp .env.example .env           # fill in your values
 npm run dev                    # http://localhost:5000
 ```
@@ -34,12 +34,13 @@ Every PR must satisfy **all** of these before review:
 |----------------------|-------------------------|-----------------------------------------------|
 | TypeScript typecheck | `npm run check`         | exit 0, zero errors                           |
 | Unit tests           | `npm test`              | all green, no skipped tests without comment   |
+| Production build     | `npm run build`         | exit 0, then `npm run check:build`            |
 | New routes           | —                       | Zod-validated body / params / query          |
 | New middlewares      | —                       | at least one unit test                        |
 | New crypto           | —                       | at least honest-accept + tamper-reject tests  |
 | Commit message       | —                       | Conventional Commits format (see below)       |
 
-GitHub Actions re-runs typecheck + tests on every PR — it will reject anything that fails locally anyway.
+GitHub Actions re-runs typecheck, tests, the production build, and the artifact check on every PR.
 
 ---
 
@@ -123,6 +124,7 @@ Copy this into your PR description:
 ```markdown
 - [ ] `npm run check` passes locally
 - [ ] `npm test` passes locally
+- [ ] `npm run build` and `npm run check:build` pass locally
 - [ ] New code has tests (unless purely docs / config)
 - [ ] No new secrets / keys committed
 - [ ] Commit messages follow Conventional Commits

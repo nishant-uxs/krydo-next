@@ -27,6 +27,7 @@ threat model. -->
 
 - [ ] `npm run check` passes locally
 - [ ] `npm test` passes locally
+- [ ] `npm run build` and `npm run check:build` pass locally
 - [ ] New or changed code has tests (unless purely docs / config)
 - [ ] No new secrets, keys, or service-account JSONs committed
 - [ ] Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/)

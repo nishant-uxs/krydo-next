@@ -12,6 +12,7 @@
     "start": "cross-env NODE_ENV=production node dist/index.cjs",
     "check": "tsc",
     "check:build": "node script/check-seo-shells.mjs",
+    "ci": "npm run check && npm test && npm run build && npm run check:build",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
