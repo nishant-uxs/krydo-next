@@ -35,12 +35,13 @@ Every PR must satisfy **all** of these before review:
 | TypeScript typecheck | `npm run check`         | exit 0, zero errors                           |
 | Unit tests           | `npm test`              | all green, no skipped tests without comment   |
 | Production build     | `npm run build`         | exit 0, then `npm run check:build`            |
+| Contract changes     | `npm run test:contracts` | exit 0, all Soroban tests green              |
 | New routes           | —                       | Zod-validated body / params / query          |
 | New middlewares      | —                       | at least one unit test                        |
 | New crypto           | —                       | at least honest-accept + tamper-reject tests  |
 | Commit message       | —                       | Conventional Commits format (see below)       |
 
-GitHub Actions re-runs typecheck, tests, the production build, and the artifact check on every PR.
+GitHub Actions re-runs typecheck, tests, the production build, the artifact check, and the Soroban contract tests on every PR.
 
 ---
 

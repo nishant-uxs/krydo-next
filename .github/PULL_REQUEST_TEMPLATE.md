@@ -32,7 +32,7 @@ threat model. -->
 - [ ] No new secrets, keys, or service-account JSONs committed
 - [ ] Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/)
 - [ ] If touching `server/crypto/*` or `server/zk-engine.ts`, I've included a short threat-model note above
-- [ ] If touching `contracts/**/*.rs`, I've noted contract IDs / redeploy impact
+- [ ] If touching `contracts/**/*.rs`, `npm run test:contracts` passes and I've noted contract IDs / redeploy impact
 
 ## Screenshots / output
 
