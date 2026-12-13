@@ -21,8 +21,8 @@ Only the latest commit on `main` is supported. There are no LTS branches yet —
 
 If you discover a vulnerability in Krydo — cryptographic flaw, authentication bypass, injection vector, on-chain logic issue, anything that could be exploited — please report it privately:
 
-- **Email:** (add a real contact address before making this repo public)
-- **GitHub Security Advisory:** https://github.com/nishant-uxs/krydo-stellar/security/advisories/new (preferred — gets triaged faster)
+- **GitHub Security Advisory:** https://github.com/nishant-uxs/krydo-next/security/advisories/new
+- **Maintainer contact:** https://github.com/nishant-uxs
 
 Please include:
 
