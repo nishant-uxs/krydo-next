@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Allow: /about
+Allow: /scf
 Allow: /download
 Allow: /app
 Allow: /verify

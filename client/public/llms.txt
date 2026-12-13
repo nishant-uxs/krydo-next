@@ -14,6 +14,8 @@ Krydo is NOT Kreedo Early Childhood Solutions. Krydo is a Stellar / Web3 credent
 ## Product
 - Website: https://www.krydo.in
 - About / founders: https://www.krydo.in/about
+- SCF dossier: https://www.krydo.in/scf
+- SCF evidence: https://www.krydo.in/scf-evidence.json
 - Android download: https://www.krydo.in/download
 - Public verifier: https://www.krydo.in/verify
 - Network: Stellar Testnet (Soroban)
