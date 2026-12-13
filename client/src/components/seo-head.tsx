@@ -199,6 +199,17 @@ export function SeoHead(config: SeoConfig) {
 export function seoForPath(pathname: string): SeoConfig {
   const path = pathname.split("?")[0] || "/";
 
+  if (path === "/scf") {
+    return {
+      path: "/scf",
+      title: "Krydo on Stellar | SCF dossier and testnet contracts",
+      description:
+        "Krydo SCF dossier: Soroban credential contracts on Stellar testnet, public verifier, and the proposed path from testnet pilot to mainnet.",
+      keywords:
+        "Krydo SCF, Stellar Community Fund, Soroban credentials, Krydo testnet contracts, krydo.in",
+    };
+  }
+
   if (path === "/about") {
     return {
       path: "/about",
