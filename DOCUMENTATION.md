@@ -214,7 +214,7 @@ Rather than scatter ad-hoc payload-carrying transactions, Krydo routes holder-si
 
 ```mermaid
 flowchart LR
-    ROOT["krydo-stellar/"]
+    ROOT["krydo-next/"]
     ROOT --> CLIENT["client/"]
     ROOT --> SERVER["server/"]
     ROOT --> SHARED["shared/"]
