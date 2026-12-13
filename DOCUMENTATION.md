@@ -895,7 +895,7 @@ flowchart LR
     INIT --> READY["LISTEN :5000 / serverless"]
 ```
 
-Required vars: `JWT_SECRET`, `SESSION_SECRET`, `FIREBASE_PROJECT_ID`, `FIREBASE_SERVICE_ACCOUNT` (or path), `CORS_ORIGINS`. `DEPLOYER_SECRET` is required for contract deploy and preferred for root identity / RPC signing simulation; chain **reads** can work without it when contract IDs are present. Optional: `STELLAR_NETWORK` (default `testnet`), `SOROBAN_RPC_URL` (defaults to the public RPC in `contracts/deployment.json`). See [`.env.example`](./.env.example) for docs. Live demo: [krydo-stellar.vercel.app](https://krydo-stellar.vercel.app).
+Required vars: `JWT_SECRET`, `SESSION_SECRET`, `FIREBASE_PROJECT_ID`, `FIREBASE_SERVICE_ACCOUNT` (or path), `CORS_ORIGINS`. `DEPLOYER_SECRET` is required for contract deploy and preferred for root identity / RPC signing simulation; chain **reads** can work without it when contract IDs are present. Optional: `STELLAR_NETWORK` (default `testnet`), `SOROBAN_RPC_URL` (defaults to the public RPC in `contracts/deployment.json`). See [`.env.example`](./.env.example) for docs. Live demo: [www.krydo.in](https://www.krydo.in).
 
 ---
 

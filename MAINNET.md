@@ -95,7 +95,7 @@ In Vercel → **Settings → Environment Variables**:
 | `STELLAR_NETWORK` | `mainnet` |
 | `SOROBAN_RPC_URL` | `https://mainnet.sorobanrpc.com` (or your paid RPC) |
 | `DEPLOYER_SECRET` | Mainnet `S...` (root identity + RPC reads) |
-| `CORS_ORIGINS` | `https://krydo-stellar.vercel.app` (+ custom domain) |
+| `CORS_ORIGINS` | `https://www.krydo.in` (+ custom domain) |
 | Firebase / JWT / secrets | unchanged |
 
 Then redeploy:

@@ -10,7 +10,7 @@
 > SIH / live demo stays on **krydo-stellar** — this repo is for interoperability, SDK, and thin mobile verifier work.
 
 [![CI](https://github.com/nishant-uxs/krydo-next/actions/workflows/ci.yml/badge.svg)](https://github.com/nishant-uxs/krydo-next/actions/workflows/ci.yml)
-[![tests](https://img.shields.io/badge/tests-168%20passing-brightgreen)](./server/crypto/sigma.test.ts)
+[![tests](https://img.shields.io/badge/tests-224%20passing-brightgreen)](./server/crypto/sigma.test.ts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Network: Stellar Testnet](https://img.shields.io/badge/network-Stellar%20Testnet-000000?logo=stellar&logoColor=white)](https://stellar.expert/explorer/testnet)
 [![Made with TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -150,6 +150,9 @@ flowchart LR
 | [`SECURITY.md`](./SECURITY.md)                | security researchers       | Disclosure policy, contact, scope                                             |
 | [`DEPLOY.md`](./DEPLOY.md)                    | operators                  | Env vars, Firebase indexes, Render/self-host notes (prod demo is on Vercel) |
 | [`CHANGELOG.md`](./CHANGELOG.md)              | everyone                   | Release notes                                                                 |
+| [`SUPPORT.md`](./SUPPORT.md)                  | users and contributors     | Where to ask questions, report bugs, and find product links                  |
+| [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)  | everyone                   | Community standards and how to report unacceptable behavior                   |
+| [`docs/SCF.md`](./docs/SCF.md)                | reviewers                  | Stellar Community Fund dossier, contracts, and proposed tranches              |
 
 ---
 
@@ -184,7 +187,7 @@ See [`DOCUMENTATION.md §9–12`](./DOCUMENTATION.md#9-zero-knowledge-proof-syst
 | Frontend                  | React 18, Vite, TanStack Query, shadcn/ui, Tailwind, wouter      |
 | Wallet                    | [Stellar Wallets Kit](https://stellarwalletskit.dev) — Freighter, xBull, Lobstr, Hana, … |
 | Auth                      | SIWS (SEP-53 `signMessage`) + JWT (`jsonwebtoken`)                  |
-| Testing                   | Vitest + `@vitest/coverage-v8` (168+ tests)                          |
+| Testing                   | Vitest + `@vitest/coverage-v8` (224 tests)                           |
 | CI                        | GitHub Actions (Node 20, `npm ci`, typecheck, test, production build) |
 | Hosting                   | Vercel (`vercel.json` + serverless `api/`) / Render Blueprint        |
 
@@ -257,13 +260,13 @@ npm run deploy:contracts     # stellar contract deploy → writes contracts/depl
 
 ### Deploy to Vercel / Render
 
-- **Vercel:** `vercel.json` + `api/` serverless entry (`api/app.bundle.cjs` from `npm run build`); set env vars from `.env.example` (`FIREBASE_SERVICE_ACCOUNT`, `DEPLOYER_SECRET` for root/deploy, `CORS_ORIGINS`, secrets). Live: [krydo-stellar.vercel.app](https://krydo-stellar.vercel.app).
+- **Vercel:** `vercel.json` + `api/` serverless entry (`api/app.bundle.cjs` from `npm run build`); set env vars from `.env.example` (`FIREBASE_SERVICE_ACCOUNT`, `DEPLOYER_SECRET` for root/deploy, `CORS_ORIGINS`, secrets). Live: [www.krydo.in](https://www.krydo.in).
 - **Render:** [`render.yaml`](./render.yaml) Blueprint — see [`DEPLOY.md`](./DEPLOY.md).
 
 ### Export as W3C Verifiable Credential
 
 ```bash
-curl https://krydo-stellar.vercel.app/api/credentials/<uuid>/vc
+curl https://www.krydo.in/api/credentials/<uuid>/vc
 # or your local / Render host
 ```
 
@@ -274,7 +277,7 @@ Returns `application/vc+ld+json` with a `did:pkh:stellar` subject and a Krydo on
 ## Project layout
 
 ```
-krydo-stellar/
+krydo-next/
 ├── client/                    # React app (Vite)
 │   └── src/lib/               # wallet-kit (multi-wallet), SIWS, contracts
 ├── server/                    # Express API
@@ -326,7 +329,7 @@ See [`DOCUMENTATION.md §16`](./DOCUMENTATION.md#16-security-layers) for the ful
 - [x] Search + filter on credential and issuer lists
 - [x] W3C Verifiable Credentials v2 export
 - [x] Vercel + Render deploy paths
-- [x] 168+ unit tests + GitHub Actions CI + coverage artifact
+- [x] 224 unit tests + GitHub Actions CI + coverage artifact
 
 ### Next up
 
@@ -368,6 +371,6 @@ All contributions are reviewed for security first, features second.
 
 **Built with cryptography, not hype.**
 
-For the deep dive: **[`DOCUMENTATION.md`](./DOCUMENTATION.md)** · Questions? Open an [issue](https://github.com/nishant-uxs/krydo-stellar/issues).
+For the deep dive: **[`DOCUMENTATION.md`](./DOCUMENTATION.md)** · Support: [`SUPPORT.md`](./SUPPORT.md) · Questions? Open an [issue](https://github.com/nishant-uxs/krydo-next/issues).
 
 </div>

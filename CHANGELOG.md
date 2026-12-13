@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added — repository maintenance
+
+- Public SCF dossier at `docs/SCF.md`, with the reviewer page at `/scf` and machine-readable testnet evidence at `/scf-evidence.json`.
+- CI installs from the lockfile, then runs typecheck, tests, the production build, and the prerendered-route artifact check.
+- Community files for support, conduct, code ownership, editor settings, and line endings.
+
 ### Changed — Stellar / Soroban stack hardening
 
 - **Smart contracts** in Soroban (Rust). Contract source lives in a Cargo workspace under `contracts/` (crates: `authority/`, `credentials/`, `audit/`), built with `stellar contract build` into `contracts/target/wasm32v1-none/release/*.wasm` (`krydo_authority.wasm`, `krydo_credentials.wasm`, `krydo_audit.wasm`). Method names are snake_case: `issue_credential`, `revoke_credential`, `get_credential`, `verify_credential`, `add_issuer`, `revoke_issuer`, `is_issuer`, `get_issuer_info`, `get_issuers`, `anchor`.
