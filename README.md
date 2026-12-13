@@ -31,7 +31,7 @@ Three Soroban contracts, one purpose each: `KrydoAuthority` owns the issuer whit
 
 **Wallets:** multi-wallet connect via [Stellar Wallets Kit](https://stellarwalletskit.dev) (Freighter, xBull, Lobstr, Hana, Rabet, HOT, and more).
 
-**Live demo:** [krydo-stellar.vercel.app](https://krydo-stellar.vercel.app) (Stellar Testnet).
+**Live demo:** [www.krydo.in](https://www.krydo.in) (Stellar Testnet). SCF dossier: [www.krydo.in/scf](https://www.krydo.in/scf) · [docs/SCF.md](./docs/SCF.md).
 
 **krydo-next split deploy:** API backend → [krydo.onrender.com](https://krydo.onrender.com) · website SPA → Vercel (`vercel.json` rewrites `/api` → Render) · Android → same Render `DEFAULT_API_BASE_URL`.
 
