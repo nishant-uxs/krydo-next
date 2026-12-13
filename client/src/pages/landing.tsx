@@ -615,7 +615,7 @@ export default function Landing() {
               {
                 icon: LockKeyhole,
                 title: "Mathematical Privacy",
-                desc: "Plaintext values never reach any server or ledger. Pedersen commitments represent claims cryptographic-grade, leaving you with full sovereign control.",
+                desc: "Verifiers see the predicate result, not the raw claim. Pedersen commitments represent the claim, and plaintext stays off the Stellar ledger. Proof generation currently runs on the Krydo backend; client-side proving is the next privacy step.",
                 color: "text-chart-3 bg-chart-3/10 border-chart-3/20",
                 glow: "glow-secondary",
                 badge: "Zero-Knowledge"
@@ -912,7 +912,7 @@ export default function Landing() {
               {
                 icon: Wallet,
                 title: "Sovereign Users",
-                desc: "Stellar account holders who request claims, store plaintext parameters, and generate instant ZK mathematical proofs locally.",
+                desc: "Stellar account holders who request claims and share proofs of a predicate. Proof generation currently runs on the Krydo backend, and client-side proving is planned.",
                 role: "Level 03 - Secret Prover",
                 color: "text-chart-3 bg-chart-3/5 border-chart-3/10",
                 alignment: "md:flex-row"
@@ -920,7 +920,7 @@ export default function Landing() {
               {
                 icon: Eye,
                 title: "Public Verifiers",
-                desc: "Smart contracts or platforms that validate zero-knowledge proofs instantly using the Krydo verifier contract without gas costs.",
+                desc: "Platforms that check a proof through the Krydo verifier. The check returns pass or fail and public metadata, without the raw claim.",
                 role: "Level 04 - Trust Auditor",
                 color: "text-chart-4 bg-chart-4/5 border-chart-4/10",
                 alignment: "md:flex-row-reverse"
@@ -1221,6 +1221,14 @@ export default function Landing() {
                 onClick={() => navigate("/about")}
               >
                 About / founders
+              </button>
+              {" · "}
+              <button
+                type="button"
+                className="text-primary hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                onClick={() => navigate("/scf")}
+              >
+                Stellar contracts
               </button>
             </p>
           </div>
