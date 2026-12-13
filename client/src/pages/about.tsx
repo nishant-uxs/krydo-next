@@ -145,6 +145,9 @@ export default function AboutPage() {
           <Button asChild variant="outline" className="rounded-full">
             <Link href="/download">Download APK</Link>
           </Button>
+          <Button asChild variant="outline" className="rounded-full">
+            <Link href="/scf">Stellar contracts</Link>
+          </Button>
           <Button asChild variant="ghost" className="rounded-full">
             <a
               href="https://github.com/nishant-uxs/krydo-next"
