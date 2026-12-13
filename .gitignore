@@ -49,3 +49,15 @@ docs/*.toc
 *.apk
 client/public/downloads/
 
+# Local pitch decks and generated demo-data scripts
+/Krydo_SIH_Pitch_2min_Nishant_Adarsh.pdf
+/Krydo_SIH_Pitch_PS_DID_NFT_RBAC.pdf
+/sih_krydo.pdf
+/sih_krydo_stellar.pdf
+/sih_slide_images_stellar/
+/script/fund-testing-fake-users.mjs
+/script/generate-seed-test-users.mjs
+/script/generate-traction-csv.mjs
+/script/rewrite-traction-gmail-names.mjs
+/script/rewrite-traction-names.mjs
+
