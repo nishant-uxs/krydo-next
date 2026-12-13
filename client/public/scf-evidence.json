@@ -1,0 +1,36 @@
+{
+  "project": "Krydo",
+  "website": "https://www.krydo.in",
+  "source": "https://github.com/nishant-uxs/krydo-next",
+  "license": "MIT",
+  "network": "testnet",
+  "checkedAt": "2026-12-13",
+  "statsSource": "https://api.stellar.expert/explorer/testnet/contract/{id}",
+  "deployer": "GC5VBHY5DWV7NTL4PCQL3XGOE4FY2DJHM2JYLRC6YS2IHYTPDZ4DOFIU",
+  "contracts": [
+    {
+      "name": "KrydoAuthority",
+      "contractId": "CDBYAPYW34OCTNMTT3H75XLC2JRA7HD4ULA5YVJ75SISM67GPCD6FNK2",
+      "invocations": 2,
+      "events": 1,
+      "storageEntries": 2,
+      "errors": 0
+    },
+    {
+      "name": "KrydoCredentials",
+      "contractId": "CD7PFDNVL2V4SO4WQWP225CJRYV24GIGM3ZALS2WHIEM6UINQK7KJCOV",
+      "invocations": 8,
+      "events": 7,
+      "storageEntries": 8,
+      "errors": 0
+    },
+    {
+      "name": "KrydoAudit",
+      "contractId": "CALAZRCMK2POSKYEXA7LB3SPIBU5555SD5LX53LHC2YYCSZMYEQVXJSX",
+      "invocations": 6,
+      "events": 5,
+      "storageEntries": 1,
+      "errors": 0
+    }
+  ]
+}
