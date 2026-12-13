@@ -200,4 +200,52 @@ mod test {
         assert!(!info.active);
         assert!(info.revoked_at > 0 || info.revoked_at == 0);
     }
+
+    #[test]
+    fn duplicate_whitelist_is_rejected() {
+        let env = Env::default();
+        env.mock_all_auths();
+
+        let root = Address::generate(&env);
+        let contract_id = env.register(KrydoAuthority, (root.clone(),));
+        let client = KrydoAuthorityClient::new(&env, &contract_id);
+        let issuer = Address::generate(&env);
+
+        client.add_issuer(&issuer, &String::from_str(&env, "CIBIL"));
+        let again = client.try_add_issuer(&issuer, &String::from_str(&env, "CIBIL"));
+        assert_eq!(again, Err(Ok(Error::AlreadyActive)));
+    }
+
+    #[test]
+    fn revoke_unknown_issuer_is_rejected() {
+        let env = Env::default();
+        env.mock_all_auths();
+
+        let root = Address::generate(&env);
+        let contract_id = env.register(KrydoAuthority, (root.clone(),));
+        let client = KrydoAuthorityClient::new(&env, &contract_id);
+        let missing = Address::generate(&env);
+
+        let result = client.try_revoke_issuer(&missing);
+        assert_eq!(result, Err(Ok(Error::NotActive)));
+    }
+
+    #[test]
+    fn revoked_issuer_can_be_whitelisted_again() {
+        let env = Env::default();
+        env.mock_all_auths();
+
+        let root = Address::generate(&env);
+        let contract_id = env.register(KrydoAuthority, (root.clone(),));
+        let client = KrydoAuthorityClient::new(&env, &contract_id);
+        let issuer = Address::generate(&env);
+
+        client.add_issuer(&issuer, &String::from_str(&env, "Bank"));
+        client.revoke_issuer(&issuer);
+        assert!(!client.is_issuer(&issuer));
+
+        client.add_issuer(&issuer, &String::from_str(&env, "Bank"));
+        assert!(client.is_issuer(&issuer));
+        assert_eq!(client.get_issuers().len(), 1);
+    }
 }

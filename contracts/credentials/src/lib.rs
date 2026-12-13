@@ -221,3 +221,151 @@ impl KrydoCredentials {
         })
     }
 }
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    use krydo_authority::{KrydoAuthority, KrydoAuthorityClient};
+    use soroban_sdk::{testutils::Address as _, Env, String};
+
+    fn setup() -> (
+        Env,
+        KrydoAuthorityClient<'static>,
+        KrydoCredentialsClient<'static>,
+        Address,
+        Address,
+    ) {
+        let env = Env::default();
+        env.mock_all_auths();
+
+        let root = Address::generate(&env);
+        let authority_id = env.register(KrydoAuthority, (root.clone(),));
+        let authority = KrydoAuthorityClient::new(&env, &authority_id);
+        let issuer = Address::generate(&env);
+        authority.add_issuer(&issuer, &String::from_str(&env, "Bank"));
+
+        let credentials_id = env.register(KrydoCredentials, (authority_id,));
+        let credentials = KrydoCredentialsClient::new(&env, &credentials_id);
+        (env, authority, credentials, root, issuer)
+    }
+
+    fn hash(env: &Env, byte: u8) -> BytesN<32> {
+        BytesN::from_array(env, &[byte; 32])
+    }
+
+    #[test]
+    fn issue_then_verify_active_credential() {
+        let (env, _authority, client, _root, issuer) = setup();
+        let holder = Address::generate(&env);
+        let id = hash(&env, 1);
+
+        client.issue_credential(
+            &issuer,
+            &id,
+            &holder,
+            &String::from_str(&env, "income"),
+            &String::from_str(&env, "above threshold"),
+        );
+
+        let stored = client.get_credential(&id).unwrap();
+        assert_eq!(stored.issuer, issuer);
+        assert_eq!(stored.holder, holder);
+        assert!(stored.status == CredentialStatus::Active);
+
+        let verified = client.verify_credential(&id).unwrap();
+        assert!(verified.valid);
+        assert!(verified.issuer_active);
+    }
+
+    #[test]
+    fn non_issuer_cannot_issue() {
+        let (env, _authority, client, _root, _issuer) = setup();
+        let stranger = Address::generate(&env);
+        let holder = Address::generate(&env);
+        let result = client.try_issue_credential(
+            &stranger,
+            &hash(&env, 2),
+            &holder,
+            &String::from_str(&env, "income"),
+            &String::from_str(&env, "above threshold"),
+        );
+        assert_eq!(result, Err(Ok(Error::NotIssuer)));
+    }
+
+    #[test]
+    fn duplicate_hash_is_rejected() {
+        let (env, _authority, client, _root, issuer) = setup();
+        let holder = Address::generate(&env);
+        let id = hash(&env, 3);
+        client.issue_credential(
+            &issuer,
+            &id,
+            &holder,
+            &String::from_str(&env, "income"),
+            &String::from_str(&env, "above threshold"),
+        );
+        let again = client.try_issue_credential(
+            &issuer,
+            &id,
+            &holder,
+            &String::from_str(&env, "income"),
+            &String::from_str(&env, "above threshold"),
+        );
+        assert_eq!(again, Err(Ok(Error::AlreadyExists)));
+    }
+
+    #[test]
+    fn holder_cannot_revoke_and_issuer_revoke_invalidates() {
+        let (env, _authority, client, _root, issuer) = setup();
+        let holder = Address::generate(&env);
+        let id = hash(&env, 4);
+        client.issue_credential(
+            &issuer,
+            &id,
+            &holder,
+            &String::from_str(&env, "income"),
+            &String::from_str(&env, "above threshold"),
+        );
+
+        let denied = client.try_revoke_credential(&holder, &id);
+        assert_eq!(denied, Err(Ok(Error::NotAuthorized)));
+        assert!(client.verify_credential(&id).unwrap().valid);
+
+        client.revoke_credential(&issuer, &id);
+        let verified = client.verify_credential(&id).unwrap();
+        assert!(!verified.valid);
+        assert!(client.get_credential(&id).unwrap().status == CredentialStatus::Revoked);
+    }
+
+    #[test]
+    fn root_can_revoke_and_revoked_issuer_fails_verification() {
+        let (env, authority, client, root, issuer) = setup();
+        let holder = Address::generate(&env);
+        let id = hash(&env, 5);
+        client.issue_credential(
+            &issuer,
+            &id,
+            &holder,
+            &String::from_str(&env, "income"),
+            &String::from_str(&env, "above threshold"),
+        );
+
+        authority.revoke_issuer(&issuer);
+        let after_issuer_revoke = client.verify_credential(&id).unwrap();
+        assert!(!after_issuer_revoke.valid);
+        assert!(!after_issuer_revoke.issuer_active);
+
+        client.revoke_credential(&root, &id);
+        assert!(client.get_credential(&id).unwrap().status == CredentialStatus::Revoked);
+    }
+
+    #[test]
+    fn unknown_hash_has_no_record() {
+        let (env, _authority, client, _root, _issuer) = setup();
+        let missing = hash(&env, 9);
+        assert!(client.get_credential(&missing).is_none());
+        assert!(client.verify_credential(&missing).is_none());
+        let revoke = client.try_revoke_credential(&Address::generate(&env), &missing);
+        assert_eq!(revoke, Err(Ok(Error::NotFound)));
+    }
+}

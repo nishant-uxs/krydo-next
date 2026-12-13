@@ -62,4 +62,17 @@ mod test {
         // Succeeds (require_auth is mocked) and emits an anchor event.
         client.anchor(&caller, &symbol_short!("role"), &id, &data);
     }
+
+    #[test]
+    #[should_panic]
+    fn anchor_without_auth_panics() {
+        let env = Env::default();
+        let contract_id = env.register(KrydoAudit, ());
+        let client = KrydoAuditClient::new(&env, &contract_id);
+
+        let caller = Address::generate(&env);
+        let id = BytesN::from_array(&env, &[7u8; 32]);
+        let data = Bytes::from_array(&env, &[1, 2, 3]);
+        client.anchor(&caller, &symbol_short!("role"), &id, &data);
+    }
 }
