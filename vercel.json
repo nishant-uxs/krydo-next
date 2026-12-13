@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "rm -f package-lock.json && NPM_CONFIG_PRODUCTION=false npm install --include=optional --include=dev --legacy-peer-deps && npm run build",
+  "buildCommand": "npm run build && npm run check:build",
   "outputDirectory": "dist/public",
-  "installCommand": "NPM_CONFIG_PRODUCTION=false npm install --include=optional --include=dev --legacy-peer-deps",
+  "installCommand": "NPM_CONFIG_PRODUCTION=false npm ci --include=optional --include=dev",
   "framework": null,
   "rewrites": [
     {
