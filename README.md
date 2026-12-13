@@ -153,6 +153,7 @@ flowchart LR
 | [`SUPPORT.md`](./SUPPORT.md)                  | users and contributors     | Where to ask questions, report bugs, and find product links                  |
 | [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)  | everyone                   | Community standards and how to report unacceptable behavior                   |
 | [`docs/SCF.md`](./docs/SCF.md)                | reviewers                  | Stellar Community Fund dossier, contracts, and proposed tranches              |
+| [`CITATION.cff`](./CITATION.cff)              | researchers                | How to cite this software                                                     |
 
 ---
 
@@ -188,7 +189,7 @@ See [`DOCUMENTATION.md §9–12`](./DOCUMENTATION.md#9-zero-knowledge-proof-syst
 | Wallet                    | [Stellar Wallets Kit](https://stellarwalletskit.dev) — Freighter, xBull, Lobstr, Hana, … |
 | Auth                      | SIWS (SEP-53 `signMessage`) + JWT (`jsonwebtoken`)                  |
 | Testing                   | Vitest + `@vitest/coverage-v8` (224 tests)                           |
-| CI                        | GitHub Actions (Node 20, `npm ci`, typecheck, test, production build) |
+| CI                        | GitHub Actions (Node 20, `npm ci`, typecheck, coverage tests, production build, Soroban contract tests, CodeQL) |
 | Hosting                   | Vercel (`vercel.json` + serverless `api/`) / Render Blueprint        |
 
 ---
