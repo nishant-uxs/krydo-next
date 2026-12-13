@@ -22,6 +22,7 @@ const requiredFiles = [
   "dist/public/scf-evidence.json",
   "dist/public/robots.txt",
   "dist/public/sitemap.xml",
+  "dist/public/.well-known/security.txt",
 ];
 
 let failed = false;

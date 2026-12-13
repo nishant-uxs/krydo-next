@@ -23,6 +23,7 @@ If you discover a vulnerability in Krydo — cryptographic flaw, authentication 
 
 - **GitHub Security Advisory:** https://github.com/nishant-uxs/krydo-next/security/advisories/new
 - **Maintainer contact:** https://github.com/nishant-uxs
+- **security.txt:** https://www.krydo.in/.well-known/security.txt
 
 Please include:
 
