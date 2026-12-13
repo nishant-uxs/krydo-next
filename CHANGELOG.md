@@ -13,6 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Public SCF dossier at `docs/SCF.md`, with the reviewer page at `/scf` and machine-readable testnet evidence at `/scf-evidence.json`.
 - CI installs from the lockfile, then runs typecheck, tests, the production build, and the prerendered-route artifact check.
 - Community files for support, conduct, code ownership, editor settings, and line endings.
+- Soroban contract tests in CI, CodeQL analysis, Scorecard reporting, pinned GitHub Actions, and a published `security.txt`.
+- Coverage runs allow range-proof tests enough time to finish, and the production site sends baseline browser security headers.
 
 ### Changed — Stellar / Soroban stack hardening
 
