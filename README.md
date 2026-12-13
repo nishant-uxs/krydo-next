@@ -9,7 +9,7 @@
 > **Evolution fork** of [`krydo-stellar`](https://github.com/nishant-uxs/krydo-stellar).  
 > SIH / live demo stays on **krydo-stellar** — this repo is for interoperability, SDK, and thin mobile verifier work.
 
-[![CI](https://github.com/nishant-uxs/krydo-stellar/actions/workflows/ci.yml/badge.svg)](https://github.com/nishant-uxs/krydo-stellar/actions/workflows/ci.yml)
+[![CI](https://github.com/nishant-uxs/krydo-next/actions/workflows/ci.yml/badge.svg)](https://github.com/nishant-uxs/krydo-next/actions/workflows/ci.yml)
 [![tests](https://img.shields.io/badge/tests-168%20passing-brightgreen)](./server/crypto/sigma.test.ts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Network: Stellar Testnet](https://img.shields.io/badge/network-Stellar%20Testnet-000000?logo=stellar&logoColor=white)](https://stellar.expert/explorer/testnet)
@@ -185,7 +185,7 @@ See [`DOCUMENTATION.md §9–12`](./DOCUMENTATION.md#9-zero-knowledge-proof-syst
 | Wallet                    | [Stellar Wallets Kit](https://stellarwalletskit.dev) — Freighter, xBull, Lobstr, Hana, … |
 | Auth                      | SIWS (SEP-53 `signMessage`) + JWT (`jsonwebtoken`)                  |
 | Testing                   | Vitest + `@vitest/coverage-v8` (168+ tests)                          |
-| CI                        | GitHub Actions (Node 20, typecheck + test)                       |
+| CI                        | GitHub Actions (Node 20, `npm ci`, typecheck, test, production build) |
 | Hosting                   | Vercel (`vercel.json` + serverless `api/`) / Render Blueprint        |
 
 ---
@@ -218,9 +218,9 @@ Redeploy locally with `npm run compile:contracts` then `npm run deploy:contracts
 ### Install & run
 
 ```bash
-git clone https://github.com/nishant-uxs/krydo-stellar.git
-cd krydo-stellar
-npm install
+git clone https://github.com/nishant-uxs/krydo-next.git
+cd krydo-next
+npm ci
 cp .env.example .env        # fill in values — server validates at boot
 npm run dev                 # http://localhost:5000
 ```
