@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: Krydo
+message: If you use this software, please cite it using the metadata from this file.
+type: software
+authors:
+  - family-names: Agarwal
+    given-names: Nishant
+repository-code: https://github.com/nishant-uxs/krydo-next
+url: https://www.krydo.in
+license: MIT
+version: 1.1.0
+abstract: Privacy-preserving verifiable credentials and zero-knowledge proofs on Stellar Soroban.
+keywords:
+  - stellar
+  - soroban
+  - verifiable-credentials
+  - zero-knowledge-proofs
