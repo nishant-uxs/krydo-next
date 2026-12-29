@@ -81,7 +81,7 @@ fun SettingsScreen(
             value = ui.urlDraft,
             onValueChange = viewModel::setUrlDraft,
             label = { Text("API base URL") },
-            placeholder = { Text("https://krydo.onrender.com") },
+            placeholder = { Text("https://krydo-next.onrender.com") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             shape = CardShape,

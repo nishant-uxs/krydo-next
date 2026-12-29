@@ -46,7 +46,7 @@ class SettingsRepository(private val context: Context) {
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { prefs ->
         AppSettings(
-            apiBaseUrl = trimSlash(prefs[apiUrlKey] ?: BuildConfig.DEFAULT_API_BASE_URL),
+            apiBaseUrl = resolveStoredApiUrl(prefs[apiUrlKey]),
             holderAddress = prefs[holderKey].orEmpty().trim(),
             authToken = prefs[tokenKey].orEmpty().trim(),
             onboardingDone = prefs[onboardingKey] ?: false,
@@ -123,6 +123,18 @@ class SettingsRepository(private val context: Context) {
 
     companion object {
         fun trimSlash(url: String): String = url.trim().trimEnd('/')
+
+        /** Retired backend host that older installs may still have saved. */
+        private const val LEGACY_API_BASE_URL = "https://krydo.onrender.com"
+
+        private fun resolveStoredApiUrl(stored: String?): String {
+            val url = trimSlash(stored ?: BuildConfig.DEFAULT_API_BASE_URL)
+            return if (url.equals(LEGACY_API_BASE_URL, ignoreCase = true)) {
+                trimSlash(BuildConfig.DEFAULT_API_BASE_URL)
+            } else {
+                url
+            }
+        }
 
         private fun decodeIdSet(raw: String?): Set<String> =
             raw.orEmpty()

@@ -86,7 +86,7 @@ class SiwsClient(
     private suspend fun resolveApiBase(): String {
         val configured = settingsRepository.settings.first().apiBaseUrl.trim().trimEnd('/')
         val allowed = configured.isNotBlank() &&
-            (configured.contains("krydo.onrender.com", ignoreCase = true) ||
+            (configured.contains("krydo-next.onrender.com", ignoreCase = true) ||
                 configured.contains("krydo-next.vercel.app", ignoreCase = true) ||
                 configured.contains("localhost", ignoreCase = true) ||
                 configured.contains("10.0.2.2"))

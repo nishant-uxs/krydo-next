@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { ANDROID_APK } from "@/lib/android-download";
 
 const SITE_URL = "https://www.krydo.in";
 const DEFAULT_TITLE = "Krydo — Privacy-Preserving Financial Trust on Stellar";
@@ -174,8 +175,7 @@ export function applySeo(config: SeoConfig = {}) {
         priceCurrency: "INR",
         url: `${SITE_URL}/download`,
       },
-      downloadUrl:
-        "https://github.com/nishant-uxs/krydo-next/releases/download/android-0.27.0/krydo-0.27.0.apk",
+      downloadUrl: ANDROID_APK.downloadUrl,
     });
   }
 }

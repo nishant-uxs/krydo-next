@@ -105,7 +105,7 @@ class AppViewModel(
             viewModelScope,
             SharingStarted.WhileSubscribed(5_000),
             AppSettings(
-                apiBaseUrl = "https://krydo.onrender.com",
+                apiBaseUrl = "https://krydo-next.onrender.com",
                 holderAddress = "",
                 authToken = "",
                 onboardingDone = false,
@@ -250,7 +250,7 @@ class AppViewModel(
 
     private suspend fun applyStellarSession(address: String, token: String, provider: String) {
         container.settingsRepository.setApiBaseUrl(
-            _settingsUi.value.urlDraft.ifBlank { "https://krydo.onrender.com" },
+            _settingsUi.value.urlDraft.ifBlank { "https://krydo-next.onrender.com" },
         )
         container.settingsRepository.setHolderAddress(address)
         container.settingsRepository.setAuthToken(token)

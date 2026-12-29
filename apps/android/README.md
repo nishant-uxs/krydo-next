@@ -4,7 +4,7 @@ Native **Kotlin + Jetpack Compose** wallet client for the live Krydo API.
 
 - Package: `dev.krydo.mobile`
 - Deep link: `krydo://present?request=<uuid>`
-- Default API: `https://krydo.onrender.com`
+- Default API: `https://krydo-next.onrender.com`
 - **No Expo / Metro / mock demo mode**
 
 ## Setup
@@ -19,7 +19,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
 2. Open **Settings**
-3. Confirm API URL `https://krydo.onrender.com`
+3. Confirm API URL `https://krydo-next.onrender.com`
 4. Paste your Stellar holder address (`G…`)
 5. Sign in on the web app with Freighter (SIWS) and paste the JWT
 6. Save → Credentials → Refresh

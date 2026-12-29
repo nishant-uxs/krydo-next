@@ -39,8 +39,8 @@ object WcCoreBridge {
         val metaData = Core.Model.AppMetaData(
             name = "Krydo",
             description = "Krydo identity — Stellar + EVM",
-            url = "https://krydo.onrender.com",
-            icons = listOf("https://krydo.onrender.com/favicon.ico"),
+            url = "https://krydo-next.onrender.com",
+            icons = listOf("https://krydo-next.onrender.com/favicon.ico"),
             redirect = "krydo://wc",
         )
 

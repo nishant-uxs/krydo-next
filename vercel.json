@@ -18,6 +18,10 @@
       "destination": "https://krydo-next.onrender.com/readyz"
     },
     {
+      "source": "/verify/:proofId+",
+      "destination": "/index.html"
+    },
+    {
       "source": "/((?!about(?:/|$)|scf(?:/|$)|download(?:/|$)|app(?:/|$)|verify(?:/|$)|.*\\.).*)",
       "destination": "/index.html"
     }

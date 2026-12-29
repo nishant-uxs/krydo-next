@@ -13,10 +13,10 @@ android {
         applicationId = "dev.krydo.mobile"
         minSdk = 26
         targetSdk = 35
-        versionCode = 28
-        versionName = "0.28.0-domain"
+        versionCode = 29
+        versionName = "0.29.0"
 
-        buildConfigField("String", "DEFAULT_API_BASE_URL", "\"https://krydo.onrender.com\"")
+        buildConfigField("String", "DEFAULT_API_BASE_URL", "\"https://krydo-next.onrender.com\"")
         buildConfigField("String", "WEB_APP_URL", "\"https://www.krydo.in\"")
         // Demo-only off-chain issue. Must also set ALLOW_OFFCHAIN_ISSUE=true on the API.
         val allowOffChain = (project.findProperty("allowOffChainIssue") as String?)?.trim()
