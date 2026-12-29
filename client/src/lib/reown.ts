@@ -48,8 +48,8 @@ export function ensureReownAppKit(): boolean {
     metadata: {
       name: "Krydo",
       description: "Privacy-preserving credentials — Stellar + EVM",
-      url: typeof window !== "undefined" ? window.location.origin : "https://krydo.onrender.com",
-      icons: ["https://krydo.onrender.com/favicon.ico"],
+      url: typeof window !== "undefined" ? window.location.origin : "https://krydo-next.onrender.com",
+      icons: ["https://krydo-next.onrender.com/favicon.ico"],
     },
     features: { analytics: false },
     themeMode: "dark",

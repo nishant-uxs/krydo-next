@@ -1,9 +1,9 @@
 /**
  * Shared API origin for web client.
  * - Empty / unset → same-origin `/api/...` (local Express, or Vercel rewrite → Render)
- * - Set `VITE_API_BASE_URL=https://krydo.onrender.com` to call Render directly from Vercel static.
+ * - Set `VITE_API_BASE_URL=https://krydo-next.onrender.com` to call Render directly from Vercel static.
  */
-const RENDER_API_ORIGIN = "https://krydo.onrender.com";
+const RENDER_API_ORIGIN = "https://krydo-next.onrender.com";
 
 export function apiBaseUrl(): string {
   const raw = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();

@@ -33,7 +33,7 @@ Three Soroban contracts, one purpose each: `KrydoAuthority` owns the issuer whit
 
 **Live demo:** [www.krydo.in](https://www.krydo.in) (Stellar Testnet). SCF dossier: [www.krydo.in/scf](https://www.krydo.in/scf) · [docs/SCF.md](./docs/SCF.md).
 
-**krydo-next split deploy:** API backend → [krydo.onrender.com](https://krydo.onrender.com) · website SPA → Vercel (`vercel.json` rewrites `/api` → Render) · Android → same Render `DEFAULT_API_BASE_URL`.
+**krydo-next split deploy:** API backend → [krydo-next.onrender.com](https://krydo-next.onrender.com) · website SPA → Vercel (`vercel.json` rewrites `/api` → Render) · Android → same Render `DEFAULT_API_BASE_URL`.
 
 ---
 
